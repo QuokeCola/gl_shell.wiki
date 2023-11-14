@@ -103,6 +103,7 @@ The lines start with `#SBATCH` is for telling the manager (SLURM) the informatio
 The Great Lakes system will send you emails regarding your job's status. `--mail-type` tells SLURM the types of events that should trigger notifications for this job. 
 
 <blockquote>
+
 `--mail-type=<type>`
 
 Notify user by email when certain event types occur. Valid type values are `NONE`, `BEGIN`, `END`, `FAIL`, `REQUEUE`, `ALL` (equivalent to `BEGIN, END, FAIL, INVALID_DEPEND, REQUEUE, STAGE_OUT`), `INVALID_DEPEND` (dependency never satisfied), `STAGE_OUT` (burst buffer stage out and teardown completed), `TIME_LIMIT`, `TIME_LIMIT_90` (reached 90 percent of time limit), `TIME_LIMIT_80` (reached 80 percent of time limit), and `TIME_LIMIT_50` (reached 50 percent of time limit). Multiple type values can be specified in a comma-separated list. Specify the user to be notified using `--mail-user`.
