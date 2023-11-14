@@ -111,5 +111,5 @@ Notify user by email when certain event types occur. Valid type values are `NONE
 `--mail-user=<user>`
 
 User to receive email notification of state changes as defined by `--mail-type`. The default value is the submitting user.
-<\blockquote>
+</blockquote>
 [[source](https://slurm.schedmd.com/salloc.html)] -- In the middle of page
