@@ -37,3 +37,80 @@ https://greatlakes.arc-ts.umich.edu/pun/sys/dashboard/ (Your Great Lakes cluster
 The second link would be our most used link for submitting and managing our jobs. When you login, you will find a webpage that shows the functions of them.
 
 ![image](https://github.com/QuokeCola/gl_shell/assets/43491767/d9cddba4-7544-4aa9-9ef6-addd63196138)
+
+In this tutorial, we will create a job combined with GUI and command line.
+
+First, click on “File” -> “Home Directory”. This webpage shows your files in the Great Lakes cluster. You can upload the code you want to run on the Great Lakes cluster here. However, simply uploading the code will not make the great cluster run the code. In this case, we will compose a bash script for SLURM to make great lakes execute our code. 
+
+![image](https://github.com/QuokeCola/gl_shell/assets/43491767/3059a270-0e4a-4aee-b52d-04b2a5d71627)
+
+## Submitting our code to SLURM
+
+Remember that the Great Lakes uses SLURM as the workload manager. SLURM can be regard as a factory manager. When submitting the code, you need to also tell the manager how many workshops (node), how many workers (cores) and how long you will need to execute the code. And here is a SLURM header template:
+```sh
+#!/bin/bash
+#SBATCH --account=okwudire0 
+#SBATCH --time=00:30:00
+#SBATCH --nodes=1
+#SBATCH --ntasks-per-node=8
+#SBATCH --mem=6000m
+#SBATCH --job-name=YOUR_JOB_NAME
+#SBATCH --mail-type=ALL
+
+### Your following shell scripts starts here
+```
+
+Now we will explain the code line by line. 
+
+`#!/bin/bash` just tell the cluster what types of shell you will use. For some scripts, `#!/bin/sh` will be used. This can be regard as a standard format. You can leave this unchanged. 
+
+The lines start with `#SBATCH` is for telling the manager (SLURM) the information "how many workshops (node), how many workers (cores) and how long you will need to execute the code".
+
+```
+#SBATCH --account=okwudire0 
+```
+`--account=xxx` tells SLURM which account is used to submit the code so it can charges from that account. `okwudire0` is our group's SLURM account. Another option is `engin1`. `engin1` is a shared account for Engineering department. You can check the [[link](https://caen.engin.umich.edu/rc/account/coe-shared/)] here for more details. Basically `engin1` has more restriction.
+
+```
+#SBATCH --time=00:30:00
+```
+
+`--time` tells SLURM how long the code will execute. Note that when the wall time was hit, SLURM will kill the process and maybe you could not get the result (if the code is only going to produce the result at the end). However, really long wall time might make your code queued for a long time becasue SLURM could not find a good time slot for your job. So make good estimation of the job how long it will run.
+
+```
+#SBATCH --nodes=1
+```
+`--node` tells SLURM how many nodes (computers) you will use. For now, we will use 1. To run a job with cross nodes, you need to use some system level packages suchs as MPI, which will be mentioned later.
+
+```
+#SBATCH --ntasks-per-node=8
+```
+`--ntasks-per-node` tells SLURM how many cores it need for a node. The cores will share the same memory and is able to execute code parallely. Core level computing can be implemented by code. For example, in C++, `std::thread thread_object (callable);` can be used create multi-thread programs. The thread can be run on different cores to speed up the code.
+
+```
+#SBATCH --mem=6000m
+```
+`--mem` tells SLURM how much memory it is required. If you have insufficient memory, your code might be killed and the job will fail.
+
+```
+#SBATCH --job-name=YOUR_JOB_NAME
+```
+`--job-name` tells SLURM the name of your submitted job. The job you submitted will show in "jobs->active jobs" page. You can choose what ever job name you want, just don't make yourself confusing.
+![image](https://github.com/QuokeCola/gl_shell/assets/43491767/2d157098-f1f1-4ae7-bac3-0c8f76641873)
+
+```
+#SBATCH --mail-type=ALL
+```
+The great lakes will send emails to you about the status of your job. `--mail-type` tells SLURM what types of events should notify you, for this job. 
+
+> `--mail-type=<type>`
+
+> Notify user by email when certain event types occur. Valid type values are `NONE`, `BEGIN`, `END`, `FAIL`, `REQUEUE`, `ALL` (equivalent to `BEGIN, END, FAIL, INVALID_DEPEND, REQUEUE, STAGE_OUT`), `INVALID_DEPEND` (dependency never satisfied), `STAGE_OUT` (burst buffer stage out and teardown completed), `TIME_LIMIT`, `TIME_LIMIT_90` (reached 90 percent of time limit), `TIME_LIMIT_80` (reached 80 percent of time limit), and `TIME_LIMIT_50` (reached 50 percent of time limit). Multiple type values may be specified in a comma separated list. The user to be notified is indicated with `--mail-user`.
+
+> `--mail-user=<user>`
+
+> User to receive email notification of state changes as defined by `--mail-type`. The default value is the submitting user.
+
+[[source](https://slurm.schedmd.com/salloc.html)] -- In the middle of page
+
+
