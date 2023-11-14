@@ -24,7 +24,7 @@ The biggest advantage of this system, compared to our PC, is parallel computing.
 
 **Performing parallel computations on a single node with multiple cores is easier than using multiple nodes.** Please keep this in mind because this document will introduce how to use Great Lakes cluster step by step.
 
-## General Usage
+## First Glance
 
 First, we need to create a cluster login account through this [[link](http://arc-ts.umich.edu/login-request)]. Simply enter your information, and the IT team will create an account for you in several days.
 
@@ -43,7 +43,7 @@ First, click on “File” -> “Home Directory”. This webpage shows your file
 
 ![image](https://github.com/QuokeCola/gl_shell/assets/43491767/3059a270-0e4a-4aee-b52d-04b2a5d71627)
 
-## SLURM `salloc` commands
+## SLURM `salloc` Commands
 
 Remember that the Great Lakes uses SLURM as the workload manager. SLURM can be regard as a factory manager. When submitting the code, you need to also tell the manager how many workshops (node), how many workers (cores) and how long you will need to execute the code. And here is a SLURM header template:
 ```sh
