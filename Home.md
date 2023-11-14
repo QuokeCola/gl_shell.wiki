@@ -43,7 +43,7 @@ First, click on “File” -> “Home Directory”. This webpage shows your file
 
 ![image](https://github.com/QuokeCola/gl_shell/assets/43491767/3059a270-0e4a-4aee-b52d-04b2a5d71627)
 
-## Submitting our code to SLURM
+## SLURM commands
 
 Remember that the Great Lakes uses SLURM as the workload manager. SLURM can be regard as a factory manager. When submitting the code, you need to also tell the manager how many workshops (node), how many workers (cores) and how long you will need to execute the code. And here is a SLURM header template:
 ```sh
