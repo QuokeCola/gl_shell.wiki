@@ -59,9 +59,9 @@ Remember that the Great Lakes uses SLURM as the workload manager. SLURM can be r
 ### Your following shell scripts starts here
 ```
 
-Now we will explain the code line by line. 
+Now we will analyze the code line by line. 
 
-`#!/bin/bash` just tell the cluster what types of shell you will use. For some scripts, `#!/bin/sh` will be used. This can be regard as a standard format. You can leave this unchanged. 
+`#!/bin/bash` just tell the cluster what types of shell you will use. For some scripts, `#!/bin/sh` will be used. This can be regard as a standard format. We can leave this unchanged. 
 
 The lines start with `#SBATCH` is for telling the manager (SLURM) the information "how many workshops (node), how many workers (cores) and how long you will need to execute the code".
 
@@ -84,7 +84,7 @@ The lines start with `#SBATCH` is for telling the manager (SLURM) the informatio
 ```
 #SBATCH --ntasks-per-node=8
 ```
-`--ntasks-per-node` specifies the number of cores SLURM needs for a node. The cores, sharing the same memory, can execute code in parallel. Core level computing can be implemented by code. For example, in C++, `std::thread thread_object (callable);` can be used to create multi-threaded programs. Threads can run on different cores to expedite code execution.
+`--ntasks-per-node` specifies the number of cores SLURM needs for a node. The cores, sharing the same memory, can execute code in parallel. Core level parallel computing can be implemented by code. For example, in C++, `std::thread thread_object (callable);` can be used to create multi-threaded programs. Threads can run on different cores to expedite code execution.
 
 ```
 #SBATCH --mem=6000m
