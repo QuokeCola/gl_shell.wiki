@@ -43,7 +43,7 @@ First, click on “File” -> “Home Directory”. This webpage shows your file
 
 ![image](https://github.com/QuokeCola/gl_shell/assets/43491767/3059a270-0e4a-4aee-b52d-04b2a5d71627)
 
-## SLURM commands
+## SLURM `salloc` commands
 
 Remember that the Great Lakes uses SLURM as the workload manager. SLURM can be regard as a factory manager. When submitting the code, you need to also tell the manager how many workshops (node), how many workers (cores) and how long you will need to execute the code. And here is a SLURM header template:
 ```sh
@@ -63,7 +63,7 @@ Now we will analyze the code line by line.
 
 `#!/bin/bash` just tell the cluster what types of shell you will use. For some scripts, `#!/bin/sh` will be used. This can be regard as a standard format. We can leave this unchanged. 
 
-The lines start with `#SBATCH` is for telling the manager (SLURM) the information "how many workshops (node), how many workers (cores) and how long you will need to execute the code".
+The lines start with `#SBATCH` is for telling the manager (SLURM) the information "how many workshops (node), how many workers (cores) and how long you will need to execute the code". `salloc` command in CLI accept the same parameters. For the full list of `salloc` parameters, please check this [[link](https://slurm.schedmd.com/salloc.html)]
 
 ```
 #SBATCH --account=okwudire0 
