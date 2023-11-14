@@ -26,7 +26,7 @@ The biggest advantage of this system, compared to our PC, is parallel computing.
 
 ## General Usage
 
-First, we need to create a cluster login account through this [link](http://arc-ts.umich.edu/login-request). Simply enter your information, and the IT team will create an account for you in several days.
+First, we need to create a cluster login account through this [[link](http://arc-ts.umich.edu/login-request)]. Simply enter your information, and the IT team will create an account for you in several days.
 
 Once you have your cluster login account, you can check your account status on these pages: 
 
