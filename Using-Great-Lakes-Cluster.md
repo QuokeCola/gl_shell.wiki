@@ -220,7 +220,7 @@ You may noticed that, when you code start executing, here is an extra `slurm-xxx
 
 # How to Make Good Use of this Tool (Tuning technique)
 
-<TO BE IMPLEMENTED>
+[TODO: TO BE IMPLEMENTED]
 
 # Cross Node Processing - MPI libraries
 
