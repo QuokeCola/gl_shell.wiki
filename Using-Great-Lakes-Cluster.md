@@ -1,4 +1,6 @@
-## Introduction
+Using Great Lakes Cluster
+=========================
+# Introduction
 
 If you find that your simulation or training code runs extremely slowly, using clusters is one option. However, the cost of HPC services on the market can be very high. You can easily spend thousands of dollars especially if running multiple large pieces of code. 
 
@@ -9,7 +11,7 @@ Fortunately, the University of Michigan has several clusters available for our r
 > “The Great Lakes Slurm cluster is a campus-wide computing cluster that serves the broad needs of researchers across the university. The Great Lakes HPC Cluster replaced Flux, the shared research computing cluster that served over 300 research projects and 2,500 active users.”
 Professor Okwudire has applied for a root account for our lab. In this case, we can use this powerful tool to boost our research. Before starting to introduce how to use it, understanding the architecture first is beneficial. This knowledge helps in fully utilizing the Great Lakes’ performance.
 
-## Architecture of Great Lakes (or Other Clusters)
+# Architecture of Great Lakes (or Other Clusters)
 
 You might wonder what a cluster with 2500 active users looks like and how it manages to run so many tasks simultaneously. Unlike personal PCs,
 
@@ -23,7 +25,7 @@ The biggest advantage of this system, compared to our PC, is parallel computing.
 
 **Performing parallel computations on a single node with multiple cores is easier than using multiple nodes.** Please keep this in mind because this document will introduce how to use Great Lakes cluster step by step.
 
-## First Glance
+# First Glance & Simple Example
 
 First, we need to create a cluster login account through this [[link](http://arc-ts.umich.edu/login-request)]. Simply enter your information, and the IT team will create an account for you in several days.
 
