@@ -212,3 +212,9 @@ The following comic visualized the submission and execution process:
 ![SLURM-5](https://github.com/QuokeCola/gl_shell/assets/43491767/823bab62-157a-4747-afce-74e8f287ba57)
 
 
+
+## slurm-xxxxx.out file
+
+You may noticed that, when your code start executing, here is an extra `slurm-xxxxxxx.out` file. This file will show the command line output of the node, allows you to track the process in realtime. Remember that there is a `fprintf("Hello, world!");` command in MATLAB. If you check the `slurm-xxxxx.out` file, you will find it is recorded.
+
+![image](https://github.com/QuokeCola/gl_shell/assets/43491767/c41e0f15-d29a-44a1-9dc9-24bd7ec62590) 
