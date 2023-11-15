@@ -1,4 +1,3 @@
-# Using Great Lakes Cluster
 ## Introduction
 
 If you find that your simulation or training code runs extremely slowly, using clusters is one option. However, the cost of HPC services on the market can be very high. You can easily spend thousands of dollars especially if running multiple large pieces of code. 
@@ -33,7 +32,7 @@ Once you have your cluster login account, you can check your account status on t
 - [ARC Portal](https://portal.arc.umich.edu/) (To check the remaining resources, group members, the SLURM account you get access to)
 - [Great Lakes Dashboard](https://greatlakes.arc-ts.umich.edu/pun/sys/dashboard/) (Your Great Lakes cluster interface, for submitting/checking your tasks, checking files).
 
-The second link will be our most used link for submitting and managing our jobs. When you login, you will find a webpage that shows the functions of them.
+The second link will be our most used link for submitting and managing our jobs. When you login, you will find a webpage that allows you to manage your job on great lakes cluster.
 
 ![image](https://github.com/QuokeCola/gl_shell/assets/43491767/d9cddba4-7544-4aa9-9ef6-addd63196138)
 
@@ -89,13 +88,19 @@ Use your UM password to login. Then you also need to pass DUO two-factor identif
 dos2unix test.sh && sbatch test.sh
 ```
 
-You will find `Submitted batch job 64777050`. This means our job has submitted to the Great Lakes! After a few minutes, you can find the `result.mat` file here, as well as a `slurm-xxxxx.out` file. This means that your job has been successfully executed. 
+You will find `Submitted batch job xxxxx`. This means our job has submitted to the Great Lakes! After a few minutes, you can find the `result.mat` file here, as well as a `slurm-xxxxx.out` file. This means that your job has been successfully executed. 
+
 ![image](https://github.com/QuokeCola/gl_shell/assets/43491767/75af4323-f232-4efe-b665-1ecb0207f5b3)
+
+In "Jobs" -> "Active Jobs", you can also find the submitted job:
+
+![image](https://github.com/QuokeCola/gl_shell/assets/43491767/586b89f6-4c73-44f4-8f7b-322fc5695b5e)
 
 # How it works?
 
+The MATLAB code is quite simple. It just printed "Hello, world!" in command line and generate a `result.mat` file. The `test.sh` and the commandline is the key of submitting it appropriately. We will analyze them one by one. 
 
-
+#$ What does `test.sh` do?
 ## SLURM `salloc` Commands
 
 Remember that the Great Lakes uses SLURM as the workload manager. SLURM can be regard as a factory manager. When submitting the code, you need to also tell the manager how many workshops (node), how many workers (cores) and how long you will need to execute the code. And here is a SLURM header template:
@@ -111,10 +116,6 @@ Remember that the Great Lakes uses SLURM as the workload manager. SLURM can be r
 
 ### Your following shell scripts starts here
 ```
-You can copy the code into the just-created `test.sh` file. 
-
-![image](https://github.com/QuokeCola/gl_shell/assets/43491767/59b8610b-3626-4033-b9c4-e056977451bb)
-
 Now we will analyze the code line by line. 
 
 `#!/bin/bash` just tell the cluster what types of shell you will use. For some scripts, `#!/bin/sh` will be used. This can be regard as a standard format. We can leave this unchanged. 
