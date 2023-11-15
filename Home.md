@@ -54,6 +54,8 @@ text = sprintf("Hello, world!");
 save("results.mat","text");
 ```
 
+The matlab code print "Hello, world!" in command line and saved a "Hello, world!" string in `results.mat` file.
+
 ## SLURM `salloc` Commands
 
 Remember that the Great Lakes uses SLURM as the workload manager. SLURM can be regard as a factory manager. When submitting the code, you need to also tell the manager how many workshops (node), how many workers (cores) and how long you will need to execute the code. And here is a SLURM header template:
@@ -139,4 +141,4 @@ cp results.mat $SLURM_SUBMIT_DIR
 
 Append this piece of code to the previous `test.sh`. Then we will analyze the code line by line.
 
-First, we are copying our executable.
+First, we are copying our matlab code from our current directory to the directory on node.
