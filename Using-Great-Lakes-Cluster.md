@@ -197,4 +197,7 @@ The execution part is mainly a series of bash shell commands that will run on th
 
 Just recall the operation we did to submit the job: 
 1. Click on `Open in Terminal` button in the `test`
-2. Type "dos2unix test.sh && sbatch test.sh"
+2. Type `dos2unix test.sh && sbatch test.sh` and hit enter
+
+So, here is a visualized process of how your code was run on Great Lakes:
+
