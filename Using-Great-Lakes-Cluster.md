@@ -1,3 +1,4 @@
+
 Using Great Lakes Cluster
 =========================
 # Introduction
@@ -100,12 +101,16 @@ In "Jobs" -> "Active Jobs", you can also find the submitted job:
 
 # How it works?
 
-The MATLAB code is quite simple. It just printed "Hello, world!" in command line and generate a `result.mat` file. The `test.sh` and the commandline is the key of submitting it appropriately. We will analyze them one by one. 
+The MATLAB code is quite simple. It just printed "Hello, world!" in command line and generate a `result.mat` file. The `test.sh` and the commandline are the keys of submitting our job appropriately. We will analyze them one by one. 
 
-#$ What does `test.sh` do?
-## SLURM `salloc` Commands
+What does `test.sh` do? We can divide the test.sh into two portion:  
+1. salloc commands
+2. execute part
 
-Remember that the Great Lakes uses SLURM as the workload manager. SLURM can be regard as a factory manager. When submitting the code, you need to also tell the manager how many workshops (node), how many workers (cores) and how long you will need to execute the code. And here is a SLURM header template:
+Note that the first line,`#!/bin/bash` just tell the cluster what types of shell we will use. For some scripts, `#!/bin/sh` will be used. This can be regard as a standard format. We can leave this unchanged. 
+
+## SLURM `#SBATCH` Commands
+
 ```sh
 #!/bin/bash
 #SBATCH --account=okwudire0 
@@ -115,14 +120,15 @@ Remember that the Great Lakes uses SLURM as the workload manager. SLURM can be r
 #SBATCH --mem=1000m
 #SBATCH --job-name=YOUR_JOB_NAME
 #SBATCH --mail-type=ALL
-
-### Your following shell scripts starts here
 ```
-Now we will analyze the code line by line. 
 
-`#!/bin/bash` just tell the cluster what types of shell you will use. For some scripts, `#!/bin/sh` will be used. This can be regard as a standard format. We can leave this unchanged. 
+Remember that the Great Lakes uses SLURM as the workload manager. SLURM can be regard as a factory manager. When submitting the code, you need to tell the manager how many workshops (node), how many workers (cores) and how long you will need to execute the code. 
 
-The lines start with `#SBATCH` is for telling the manager (SLURM) the information "how many workshops (node), how many workers (cores) and how long you will need to execute the code". `salloc` command in CLI accept the same parameters. For the full list of `salloc` parameters, please check this [[link](https://slurm.schedmd.com/salloc.html)]
+These lines start with `#SBATCH` are for telling the manager (SLURM) the information "how many workshops (node), how many workers (cores) and how long you will need to execute the code". `salloc` command in CLI accept the same parameters. For the full list of `salloc` parameters, please check this [[link](https://slurm.schedmd.com/salloc.html)]
+
+Please note that the more resources your job take, the harder for the manager to arrange your job into appropriate slot time and usually your job will have longer wait time.
+
+Now we will analyze the code line by line.
 
 ### `#SBATCH --account=okwudire0`
 `--account=xxx` tells SLURM which account is used to submit the code so it can charges from that account. `okwudire0` is our group's SLURM account. Another option is `engin1`. `engin1` is a shared account for Engineering department. You can check the [[link](https://caen.engin.umich.edu/rc/account/coe-shared/)] here for more details. Basically `engin1` has more restriction.
@@ -166,4 +172,5 @@ User to receive email notification of state changes as defined by `--mail-type`.
 
 [[source](https://slurm.schedmd.com/salloc.html)] -- In the middle of page
 
-## Execute the Code!
+## Execution Part
+
