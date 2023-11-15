@@ -1,4 +1,3 @@
-
 Using Great Lakes Cluster
 =========================
 # Introduction
@@ -40,13 +39,17 @@ The second link will be our most used link for submitting and managing our jobs.
 ![image](https://github.com/QuokeCola/gl_shell/assets/43491767/d9cddba4-7544-4aa9-9ef6-addd63196138)
 
 In this tutorial, we will create a job combined with GUI and command line.
-
+## Prepare Files
 First, click on “File” -> “Home Directory”. This webpage shows your files in Great Lakes cluster. You can upload the code you want to run on Great Lakes here. However, simply uploading the code will not make Great Lakes run the code. In this case, we will compose a bash script for SLURM to make Great Lakes execute our code. 
 
 ![image](https://github.com/QuokeCola/gl_shell/assets/43491767/3059a270-0e4a-4aee-b52d-04b2a5d71627)
 
-Click on "New File" button and type `test.sh`. A `test.sh` text file will be created. Click on "..." button on the right of the file and then click "edit". A online editor will open up and you can edit your test.sh here. Copy and paste these code into the file: 
+First, click on "New Directory" and name it as "test". Click on the newly created folder to enter it.
 
+![image](https://github.com/QuokeCola/gl_shell/assets/43491767/50b821da-7c14-425f-8d40-f69c7b31b655)
+
+Click on "New File" button and type `test.sh`. A `test.sh` text file will be created. Click on `***...***` button on the right of the file and then click "edit". A online editor will open up and you can edit your test.sh here. Copy and paste these code into the file: 
+## 
 ```sh
 #!/bin/bash
 #SBATCH --account=okwudire0 
@@ -70,7 +73,6 @@ matlab -nodisplay -nosplash -nodesktop -r "run('hello_matlab.m');exit;"
 cp results.mat $SLURM_SUBMIT_DIR
 ```
 
-
 Similarly, we created a new matlab file called `hello_matlab.m` and paste the scripts below into it:
 
 ```matlab
@@ -82,6 +84,11 @@ save("results.mat","text");
 
 The matlab code print "Hello, world!" in command line and saved a "Hello, world!" string in `results.mat` file.
 
+The result directory should looks like this: 
+
+![image](https://github.com/QuokeCola/gl_shell/assets/43491767/5e9b0586-50db-4619-9eb0-a6f20c34ce4f)
+
+## Submitting the Job
 Then we click on the "Open in Terminal" button.
 ![image](https://github.com/QuokeCola/gl_shell/assets/43491767/1166d0a4-14be-4ca1-bf09-a261f3e1444c)
 
@@ -173,4 +180,21 @@ User to receive email notification of state changes as defined by `--mail-type`.
 [[source](https://slurm.schedmd.com/salloc.html)] -- In the middle of page
 
 ## Execution Part
+```sh
+########### Copy your file to node
+cp ./hello_matlab.m $TMPDIR
+########### Move to node directory
+cd $TMPDIR
 
+########### Load matlab, run the code
+module load matlab
+matlab -nodisplay -nosplash -nodesktop -r "run('hello_matlab.m');exit;"
+
+########### Copy the file on the node.
+cp results.mat $SLURM_SUBMIT_DIR
+```
+The execution part is mainly a series of bash shell commands that will run on the nodes. It shares the same syntax in "Terminal" or "Command line", but was written in a file and the node will execute them serially.
+
+Just recall the operation we did to submit the job: 
+1. Click on `Open in Terminal` button in the `test`
+2. Type "dos2unix test.sh && sbatch test.sh"
