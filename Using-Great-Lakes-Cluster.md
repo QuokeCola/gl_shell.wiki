@@ -275,3 +275,4 @@ When a job is submitted to SLURM, it is usually hard to get the performance info
 
 In this case, you can launch one terminal to run your code, and launch another terminal to monitor the performance by typing `top` command 
 
+![image](https://github.com/QuokeCola/gl_shell/assets/43491767/8afe629e-f621-4c36-8856-b383c92dfcc8). At here you can check `%CPU` section to decide how the CPU resource was utilized. the 100% means your program is fully utilizing 1 single core. If you are multithreading, the %CPU might exceed 100 as you are using more than 1 core. However, if you are using MPI, your process might be divided into several items in `top` so you need to sum up the CPU utilization and check if it conforms with the number of cores.
