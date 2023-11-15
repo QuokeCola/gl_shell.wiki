@@ -43,6 +43,17 @@ First, click on “File” -> “Home Directory”. This webpage shows your file
 
 ![image](https://github.com/QuokeCola/gl_shell/assets/43491767/3059a270-0e4a-4aee-b52d-04b2a5d71627)
 
+Click on "New File" button and type `test.sh`. A `test.sh` text file will be created. 
+
+Similarly, we created a new matlab file called `hello_matlab.m` and paste the scripts below into it:
+
+```matlab
+clear;clc;close all;
+fprintf("Hello, world!");
+text = sprintf("Hello, world!");
+save("results.mat","text");
+```
+
 ## SLURM `salloc` Commands
 
 Remember that the Great Lakes uses SLURM as the workload manager. SLURM can be regard as a factory manager. When submitting the code, you need to also tell the manager how many workshops (node), how many workers (cores) and how long you will need to execute the code. And here is a SLURM header template:
@@ -58,6 +69,9 @@ Remember that the Great Lakes uses SLURM as the workload manager. SLURM can be r
 
 ### Your following shell scripts starts here
 ```
+You can copy the code into the just-created `test.sh` file. Click on "..." button on the right of the file and then click "edit". A online editor will open up and you can edit your test.sh here.
+
+![image](https://github.com/QuokeCola/gl_shell/assets/43491767/59b8610b-3626-4033-b9c4-e056977451bb)
 
 Now we will analyze the code line by line. 
 
@@ -65,19 +79,13 @@ Now we will analyze the code line by line.
 
 The lines start with `#SBATCH` is for telling the manager (SLURM) the information "how many workshops (node), how many workers (cores) and how long you will need to execute the code". `salloc` command in CLI accept the same parameters. For the full list of `salloc` parameters, please check this [[link](https://slurm.schedmd.com/salloc.html)]
 
-
-
 ### `#SBATCH --account=okwudire0`
 `--account=xxx` tells SLURM which account is used to submit the code so it can charges from that account. `okwudire0` is our group's SLURM account. Another option is `engin1`. `engin1` is a shared account for Engineering department. You can check the [[link](https://caen.engin.umich.edu/rc/account/coe-shared/)] here for more details. Basically `engin1` has more restriction.
-
-
 
 ### `#SBATCH --time=00:30:00`
 
 `--time` tells SLURM how long the code will execute. Note that when the wall time was hit, SLURM will kill the process and maybe you could not get the result (if the code is only going to produce the result at the end). However, really long wall time might make your code queued for a long time becasue SLURM could not find a good time slot for your job. So make good estimation of the job how long it will run. 
 > Acceptable time formats include `minutes`, `minutes:seconds`, `hours:minutes:seconds`, `days-hours`, `days-hours:minutes` and `days-hours:minutes:seconds`.
-
-
 
 ### `#SBATCH --nodes=1`
 `--nodes` tells SLURM how many nodes (computers) you will use. For now, we will use 1. To run a job with cross nodes, you need to use some system level packages suchs as MPI, which will be mentioned later.
@@ -89,7 +97,6 @@ The lines start with `#SBATCH` is for telling the manager (SLURM) the informatio
 ### `#SBATCH --mem=1000m`
 
 `--mem` indicates the amount of memory required by SLURM. Insufficient memory may cause your code to terminate and the job to fail.
-
 
 ### `#SBATCH --job-name=YOUR_JOB_NAME`
 
@@ -114,7 +121,7 @@ User to receive email notification of state changes as defined by `--mail-type`.
 
 ## Execute the Code!
 
-Here is an example shell script piece to execute a matlab file. **This portion of script should be attached after the `salloc` code!**
+Here is an example shell script piece to execute a matlab file. 
 
 ```sh
 ########### Copy your file to node
@@ -126,6 +133,10 @@ cd $TMPDIR
 module load matlab
 matlab -nodisplay -nosplash -nodesktop -r "run('hello_matlab.m');exit;"
 
-########### Copy the node
+########### Copy the file on the node.
 cp results.mat $SLURM_SUBMIT_DIR
 ```
+
+Append this piece of code to the previous `test.sh`. Then we will analyze the code line by line.
+
+First, we are copying our executable.
