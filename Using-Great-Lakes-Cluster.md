@@ -239,11 +239,9 @@ To enable the MPI environment, you need to configure the following SLURM configu
 
 3. `#SBATCH --mem=1000m` This allocate the memory of each node.
 
-* Note that in this case your pricing will be the <number of cores you applied> times of your running time. For example, if you have applied total 16 cores and you ran your program for 1 hours, even if you are utilizing 1 node on 1 core, your price will be `1(hour)*16(cores)=16(hours)`, and 16 hours will be deducted from `okwudire0` account. So before that, please make sure you can make good use of all the cores.
+* Note that in this case your final price will be the <number of cores you applied> times your running time. For example, if you have applied total 16 cores and you ran your program for 1 hours, even if you are utilizing 1 node on 1 core, your price will be `1(hour)*16(cores)=16(hours)`, and 16 hours will be deducted from `okwudire0` account. So please make sure you can make good use of all the cores.
 
-Then, we need to include the MPI library by adding this line after `#SBATCH` commands.
-
-4. `module load clang/2022.1.2 gcc/10.3.0 intel/2022.1.2 && module load openmpi/4.1.6`. This line loads the openmpi dependencies and then loads the openmpi itself.
+4. Then, we need to include the MPI library by adding this line after `#SBATCH` commands. `module load clang/2022.1.2 gcc/10.3.0 intel/2022.1.2 && module load openmpi/4.1.6`. This line loads the openmpi dependencies and then loads the openmpi itself.
 
 5. Revise the execution library. Note that previously, we copy our code to `$TMPDIR` and execute the code there. However, in MPI this will lead to significant performance drop due to IO. This is because it takes extra time for two nodes to get access to `$TMPDIR`. Now we need to replace `$TMPDIR` with `$MPI_HOME`. This directory is optimized for MPI allows both nodes has fast access to the file.
 
