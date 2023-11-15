@@ -199,6 +199,8 @@ Note that the when the job starts running, the node will first arrives at the su
 
 In line 13, `cd $TMPDIR` command will let the node enter the temporary directory. In line 16, `module load matlab` load the matlab package to the node shell instance. Then in line 17, the node call matlab to execute the "hello_matlab.m" script, where generate a `result.mat` file. Finally, in line 20, `cp results.mat $SLURM_SUBMIT_DIR` copy the `result.mat` file in `$TMPDIR` back to the submission folder. 
 
+# Review - the Process
+
 The following comic visualized the submission and execution process:
 
 ![SLURM-1](https://github.com/QuokeCola/gl_shell/assets/43491767/97a3851f-82fe-47db-8fa6-2b3cc5bb827a)
