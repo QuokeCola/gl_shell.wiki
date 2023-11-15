@@ -201,15 +201,15 @@ In line 13, `cd $TMPDIR` command will let the node enter the temporary directory
 
 The following comic visualized the submission and execution process:
 
-![SLURM-1](https://github.com/QuokeCola/gl_shell/assets/43491767/58a681ab-42b6-4c65-87a5-127840ef8f4c)
+![SLURM-1](https://github.com/QuokeCola/gl_shell/assets/43491767/97a3851f-82fe-47db-8fa6-2b3cc5bb827a)
 
-![SLURM-2](https://github.com/QuokeCola/gl_shell/assets/43491767/f9a310e8-562f-4400-8dee-92ccf8fdfbf4)
+![SLURM-2](https://github.com/QuokeCola/gl_shell/assets/43491767/6fc73c7c-d63b-4e37-bb8f-211fee88c391)
 
-![SLURM-3](https://github.com/QuokeCola/gl_shell/assets/43491767/dcf0e40e-b7c6-41e9-8bf2-92b845106fb6)
+![SLURM-3](https://github.com/QuokeCola/gl_shell/assets/43491767/acf72320-cc6c-4559-b83e-7ced8676110e)
 
-![SLURM-4](https://github.com/QuokeCola/gl_shell/assets/43491767/fb57ccfd-d4cd-4863-8cbf-599ecbaacd12)
+![SLURM-4](https://github.com/QuokeCola/gl_shell/assets/43491767/51fd205e-b9dd-4ceb-844d-48e788e7f3da)
 
-![SLURM-5](https://github.com/QuokeCola/gl_shell/assets/43491767/823bab62-157a-4747-afce-74e8f287ba57)
+![SLURM-5](https://github.com/QuokeCola/gl_shell/assets/43491767/81f90835-c6ae-4a2c-973d-045693e2595c)
 
 
 
