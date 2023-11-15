@@ -218,7 +218,9 @@ You may noticed that, when you code start executing, here is an extra `slurm-xxx
 
 ![image](https://github.com/QuokeCola/gl_shell/assets/43491767/c41e0f15-d29a-44a1-9dc9-24bd7ec62590) 
 
-# How to Make Good Use of this Tool
+# How to Make Good Use of this Tool (Tuning technique)
+
+<TO BE IMPLEMENTED>
 
 # Cross Node Processing - MPI libraries
 
