@@ -51,8 +51,8 @@ Remember that the Great Lakes uses SLURM as the workload manager. SLURM can be r
 #SBATCH --account=okwudire0 
 #SBATCH --time=00:30:00
 #SBATCH --nodes=1
-#SBATCH --ntasks-per-node=8
-#SBATCH --mem=6000m
+#SBATCH --ntasks-per-node=1
+#SBATCH --mem=1000m
 #SBATCH --job-name=YOUR_JOB_NAME
 #SBATCH --mail-type=ALL
 
@@ -65,41 +65,38 @@ Now we will analyze the code line by line.
 
 The lines start with `#SBATCH` is for telling the manager (SLURM) the information "how many workshops (node), how many workers (cores) and how long you will need to execute the code". `salloc` command in CLI accept the same parameters. For the full list of `salloc` parameters, please check this [[link](https://slurm.schedmd.com/salloc.html)]
 
-```
-#SBATCH --account=okwudire0 
-```
+
+
+### `#SBATCH --account=okwudire0`
 `--account=xxx` tells SLURM which account is used to submit the code so it can charges from that account. `okwudire0` is our group's SLURM account. Another option is `engin1`. `engin1` is a shared account for Engineering department. You can check the [[link](https://caen.engin.umich.edu/rc/account/coe-shared/)] here for more details. Basically `engin1` has more restriction.
 
-```
-#SBATCH --time=00:30:00
-```
 
-`--time` tells SLURM how long the code will execute. Note that when the wall time was hit, SLURM will kill the process and maybe you could not get the result (if the code is only going to produce the result at the end). However, really long wall time might make your code queued for a long time becasue SLURM could not find a good time slot for your job. So make good estimation of the job how long it will run.
 
-```
-#SBATCH --nodes=1
-```
-`--node` tells SLURM how many nodes (computers) you will use. For now, we will use 1. To run a job with cross nodes, you need to use some system level packages suchs as MPI, which will be mentioned later.
+### `#SBATCH --time=00:30:00`
 
-```
-#SBATCH --ntasks-per-node=8
-```
+`--time` tells SLURM how long the code will execute. Note that when the wall time was hit, SLURM will kill the process and maybe you could not get the result (if the code is only going to produce the result at the end). However, really long wall time might make your code queued for a long time becasue SLURM could not find a good time slot for your job. So make good estimation of the job how long it will run. 
+> Acceptable time formats include `minutes`, `minutes:seconds`, `hours:minutes:seconds`, `days-hours`, `days-hours:minutes` and `days-hours:minutes:seconds`.
+
+
+
+### `#SBATCH --nodes=1`
+`--nodes` tells SLURM how many nodes (computers) you will use. For now, we will use 1. To run a job with cross nodes, you need to use some system level packages suchs as MPI, which will be mentioned later.
+
+### `#SBATCH --ntasks-per-node=1`
+
 `--ntasks-per-node` specifies the number of cores SLURM needs for a node. The cores, sharing the same memory, can execute code in parallel. Core level parallel computing can be implemented by code. For example, in C++, `std::thread thread_object (callable);` can be used to create multi-threaded programs. Threads can run on different cores to expedite code execution.
 
-```
-#SBATCH --mem=6000m
-```
+### `#SBATCH --mem=1000m`
+
 `--mem` indicates the amount of memory required by SLURM. Insufficient memory may cause your code to terminate and the job to fail.
 
-```
-#SBATCH --job-name=YOUR_JOB_NAME
-```
+
+### `#SBATCH --job-name=YOUR_JOB_NAME`
+
 `--job-name` tells SLURM the name of your submitted job. The job you submitted will show in "jobs->active jobs" page. Choose any job name you prefer, but ensure it is clear and not confusing.
 ![image](https://github.com/QuokeCola/gl_shell/assets/43491767/2d157098-f1f1-4ae7-bac3-0c8f76641873)
 
-```
-#SBATCH --mail-type=ALL
-```
+### `#SBATCH --mail-type=ALL`
 The Great Lakes system will send you emails regarding your job's status. `--mail-type` tells SLURM the types of events that should trigger notifications for this job. 
 
 <blockquote>
@@ -114,3 +111,21 @@ User to receive email notification of state changes as defined by `--mail-type`.
 </blockquote>
 
 [[source](https://slurm.schedmd.com/salloc.html)] -- In the middle of page
+
+## Execute the Code!
+
+Here is an example shell script piece to execute a matlab file. **This portion of script should be attached after the `salloc` code!**
+
+```sh
+########### Copy your file to node
+cp ./hello_matlab.m $TMPDIR
+########### Move to node directory
+cd $TMPDIR
+
+########### Load matlab, run the code
+module load matlab
+matlab -nodisplay -nosplash -nodesktop -r "run('hello_matlab.m');exit;"
+
+########### Copy the node
+cp results.mat $SLURM_SUBMIT_DIR
+```
