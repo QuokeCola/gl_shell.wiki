@@ -88,8 +88,13 @@ Use your UM password to login. Then you also need to pass DUO two-factor identif
 ```sh
 dos2unix test.sh && sbatch test.sh
 ```
-![image](https://github.com/QuokeCola/gl_shell/assets/43491767/3a07ea2a-a507-49d3-b276-34e4295919a6)
-You will find `Submitted batch job 64777050`. This means our job has submitted to the Great Lakes!
+
+You will find `Submitted batch job 64777050`. This means our job has submitted to the Great Lakes! After a few minutes, you can find the `result.mat` file here, as well as a `slurm-xxxxx.out` file. This means that your job has been successfully executed. 
+![image](https://github.com/QuokeCola/gl_shell/assets/43491767/75af4323-f232-4efe-b665-1ecb0207f5b3)
+
+# How it works?
+
+
 
 ## SLURM `salloc` Commands
 
