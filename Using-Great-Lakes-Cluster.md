@@ -267,3 +267,11 @@ Just use the `module load <package1> <package2> <package3> <package4 ...>` comma
 module load clang/2022.1.2 gcc/10.3.0 intel/2022.1.2
 ```
 
+## Making Good Use of All Cores
+
+When a job is submitted to SLURM, it is usually hard to get the performance information and determine if it is using all cores efficiently in realtime. Thus, it is strongly recommended to use `interactive session` to tune your program.
+
+![image](https://github.com/QuokeCola/gl_shell/assets/43491767/e743a0d8-72f2-4275-8063-63b28eb84330)
+
+In this case, you can launch one terminal to run your code, and launch another terminal to monitor the performance by typing `top` command 
+
