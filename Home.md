@@ -216,7 +216,7 @@ The following comic visualized the submission and execution process:
 
 ## slurm-xxxxx.out file
 
-You may noticed that, when you code start executing, here is an extra `slurm-xxxxxxx.out` file. This file will show the command line output of the job, allows you to track the process in realtime. Remember that there is a `fprintf("Hello, world!");` command in MATLAB. If you check the `slurm-xxxxx.out` file, you will find it is recorded.
+You may noticed that, when you code start executing, here is an extra `slurm-xxxxxxx.out` file. This file will show the command line output of the job, allows you to track the process in realtime. Remember that there is a `fprintf("Hello, world!");` command in our submitted MATLAB code. If you check the `slurm-xxxxx.out` file, you will find it is recorded.
 
 ![image](https://github.com/QuokeCola/gl_shell/assets/43491767/c41e0f15-d29a-44a1-9dc9-24bd7ec62590) 
 
