@@ -111,7 +111,7 @@ In "Jobs" -> "Active Jobs", you can also find the submitted job:
 The MATLAB code is quite simple. It just printed "Hello, world!" in command line and generate a `result.mat` file. The `test.sh` and the commandline are the keys of submitting our job appropriately. We will analyze them one by one. 
 
 What does `test.sh` do? We can divide the test.sh into two portion:  
-1. `salloc` commands
+1. `#SBATCH` commands
 2. Execution part
 
 Note that the first line,`#!/bin/bash` just tell the cluster what types of shell we will use. For some scripts, `#!/bin/sh` will be used. This can be regard as a standard format. We can leave this unchanged. 
