@@ -128,6 +128,16 @@ User to receive email notification of state changes as defined by `--mail-type`.
 Here is an example shell script piece to execute a matlab file. 
 
 ```sh
+#!/bin/bash
+#SBATCH --account=okwudire0 
+#SBATCH --time=00:30:00
+#SBATCH --nodes=1
+#SBATCH --ntasks-per-node=1
+#SBATCH --mem=1000m
+#SBATCH --job-name=YOUR_JOB_NAME
+#SBATCH --mail-type=ALL
+
+### Your following shell scripts starts here
 ########### Copy your file to node
 cp ./hello_matlab.m $TMPDIR
 ########### Move to node directory
@@ -141,7 +151,21 @@ matlab -nodisplay -nosplash -nodesktop -r "run('hello_matlab.m');exit;"
 cp results.mat $SLURM_SUBMIT_DIR
 ```
 
-Append this piece of code to the previous `test.sh`. Then we will analyze the code line by line.
+Append this piece of code to the previous `test.sh`. The total `test.sh` looks like this: 
+
+```sh
+########### Copy your file to node
+cp ./hello_matlab.m $TMPDIR
+########### Move to node directory
+cd $TMPDIR
+
+########### Load matlab, run the code
+module load matlab
+matlab -nodisplay -nosplash -nodesktop -r "run('hello_matlab.m');exit;"
+
+########### Copy the file on the node.
+cp results.mat $SLURM_SUBMIT_DIR
+```
 
 Then we click on the "Open in Terminal" button.
 ![image](https://github.com/QuokeCola/gl_shell/assets/43491767/1166d0a4-14be-4ca1-bf09-a261f3e1444c)
