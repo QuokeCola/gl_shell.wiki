@@ -182,22 +182,33 @@ User to receive email notification of state changes as defined by `--mail-type`.
 ## Execution Part
 ```sh
 ########### Copy your file to node
-cp ./hello_matlab.m $TMPDIR
+cp ./hello_matlab.m $TMPDIR ### --- This is line 11.
 ########### Move to node directory
-cd $TMPDIR
+cd $TMPDIR                  ### --- This is line 13.
 
 ########### Load matlab, run the code
-module load matlab
-matlab -nodisplay -nosplash -nodesktop -r "run('hello_matlab.m');exit;"
+module load matlab          ### --- This is line 16.
+matlab -nodisplay -nosplash -nodesktop -r "run('hello_matlab.m');exit;" ### --- This is line 17.
 
 ########### Copy the file on the node.
-cp results.mat $SLURM_SUBMIT_DIR
+cp results.mat $SLURM_SUBMIT_DIR ### --- This is line 20.
 ```
 The execution part is mainly a series of bash shell commands that will run on the nodes. It shares the same syntax in "Terminal" or "Command line", but was written in a file and the node will execute them serially.
 
-Just recall the operation we did to submit the job: 
-1. Click on `Open in Terminal` button in the `test`
-2. Type `dos2unix test.sh && sbatch test.sh` and hit enter
+Note that the when the job starts running, the node will first arrives at the submission folder (where you "Open in Terminal"). Then it will follows the commands one by one. In line 11, `cp` command will copy the file from your submission folder to a temporary folder on the node, for faster access. (When node get access to your file, it is through a local network and it is slower than on its own drive)
 
-So, here is a visualized process of how your code was run on Great Lakes:
+In line 13, `cd $TMPDIR` command will let the node enter the temporary directory. In line 16, `module load matlab` load the matlab package to the node shell instance. Then in line 17, the node call matlab to execute the "hello_matlab.m" script, where generate a `result.mat` file. Finally, in line 20, `cp results.mat $SLURM_SUBMIT_DIR` copy the `result.mat` file in `$TMPDIR` back to the submission folder. 
+
+The following comic visualized the submission and execution process:
+
+![SLURM-1](https://github.com/QuokeCola/gl_shell/assets/43491767/58a681ab-42b6-4c65-87a5-127840ef8f4c)
+
+![SLURM-2](https://github.com/QuokeCola/gl_shell/assets/43491767/f9a310e8-562f-4400-8dee-92ccf8fdfbf4)
+
+![SLURM-3](https://github.com/QuokeCola/gl_shell/assets/43491767/dcf0e40e-b7c6-41e9-8bf2-92b845106fb6)
+
+![SLURM-4](https://github.com/QuokeCola/gl_shell/assets/43491767/fb57ccfd-d4cd-4863-8cbf-599ecbaacd12)
+
+![SLURM-5](https://github.com/QuokeCola/gl_shell/assets/43491767/823bab62-157a-4747-afce-74e8f287ba57)
+
 
