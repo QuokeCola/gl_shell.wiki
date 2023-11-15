@@ -209,7 +209,7 @@ The following comic visualized the submission and execution process:
 
 ![SLURM-4](https://github.com/QuokeCola/gl_shell/assets/43491767/51fd205e-b9dd-4ceb-844d-48e788e7f3da)
 
-![SLURM-5](https://github.com/QuokeCola/gl_shell/assets/43491767/81f90835-c6ae-4a2c-973d-045693e2595c)
+![SLURM-5](https://github.com/QuokeCola/gl_shell/assets/43491767/20c41768-6b07-45b1-80ab-1e162f6b7020)
 
 
 
