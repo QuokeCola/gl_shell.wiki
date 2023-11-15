@@ -219,3 +219,53 @@ You may noticed that, when your code start executing, here is an extra `slurm-xx
 
 ![image](https://github.com/QuokeCola/gl_shell/assets/43491767/c41e0f15-d29a-44a1-9dc9-24bd7ec62590) 
 
+# How to Make Good Use of this Tool
+
+# Cross Node Processing - MPI libraries
+
+> MPI is an interface which enables us to create multiple processes to be run on a single machine or on a cluster of machines, and enables message passing or in short sorts of communication between processes. [[source](https://scicomp.stackexchange.com/questions/34915/why-would-you-need-frameworks-like-mpi-when-you-can-multi-task-using-threads#:~:text=MPI%20is%20an%20interface%20which,sorts%20of%20communication%20between%20processes.)]
+
+If you have the need of parallel computing cross nodes, MPI is the ideal tool. Here are different types of MPI library. For the Great Lakes cluster, it is using opemmpi 4.1.6. 
+
+![image](https://github.com/QuokeCola/gl_shell/assets/43491767/c058dacf-26ae-4f85-acce-6b7a8027d2ed)
+
+* Before start, you need to make sure your program is able to use MPI library. If it is not supported, even if we have multi-node hardware have MPI enabled, your program will not magically let two nodes corporate together.
+
+To enable the MPI environment, you need to configure the following SLURM configuration (In your `.sh` SLURM configuration file).
+
+1. `#SBATCH --nodes=2` For example, if you need 2 nodes, revise the `--nodes` parameters to `2` with this command. 
+
+2. `#SBATCH --ntasks-per-node=8` This configures the number of cores of each node. Make sure your program enables multi-processing in node level.
+
+3. `#SBATCH --mem=1000m` This allocate the memory of each node.
+
+* Note that in this case your pricing will be the <number of cores you applied> times of your running time. For example, if you have applied total 16 cores and you ran your program for 1 hours, even if you are utilizing 1 node on 1 core, your price will be `1(hour)*16(cores)=16(hours)`, and 16 hours will be deducted from `okwudire0` account. So before that, please make sure you can make good use of all the cores.
+
+Then, we need to include the MPI library by adding this line after `#SBATCH` commands.
+
+4. `module load clang/2022.1.2 gcc/10.3.0 intel/2022.1.2 && module load openmpi/4.1.6`. This line loads the openmpi dependencies and then loads the openmpi itself.
+
+5. Revise the execution library. Note that previously, we copy our code to `$TMPDIR` and execute the code there. However, in MPI this will lead to significant performance drop due to IO. This is because it takes extra time for two nodes to get access to `$TMPDIR`. Now we need to replace `$TMPDIR` with `$MPI_HOME`. This directory is optimized for MPI allows both nodes has fast access to the file.
+
+## Find MPI and its dependencies
+
+In the future, there might have some updates of Great Lakes system and the version of openmpi and the dependent libraries will change. To check the available openmpi, type `module spider openmpi` and it will list all the installed openmpi versions. 
+
+![image](https://github.com/QuokeCola/gl_shell/assets/43491767/74506ab0-fdb1-467b-8d01-0a0f03afe09a)
+
+To check the dependency of the module, type `module spider openmpi/x.x.x`, and replace `x.x.x` to the version you want to add, where was listed with the `module spider openmpi` command. For example,
+
+```sh
+module spider openmpi/4.1.6
+```
+
+When you use `module spider` with a specific openmpi version, you will find its dependencies at here:
+
+![image](https://github.com/QuokeCola/gl_shell/assets/43491767/e08c85a8-f24a-4993-8e0c-c0b75f0b1395)
+
+Just use the `module load <package1> <package2> <package3> <package4 ...>` command and replace the `<packages>` with the module you found. For example, 
+
+```sh
+module load clang/2022.1.2 gcc/10.3.0 intel/2022.1.2
+```
+
