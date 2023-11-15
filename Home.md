@@ -108,6 +108,8 @@ The lines start with `#SBATCH` is for telling the manager (SLURM) the informatio
 ### `#SBATCH --mail-type=ALL`
 The Great Lakes system will send you emails regarding your job's status. `--mail-type` tells SLURM the types of events that should trigger notifications for this job. 
 
+![image](https://github.com/QuokeCola/gl_shell/assets/43491767/e2bca367-ec12-4ee3-b225-9f76943095da)
+
 <blockquote>
 
 `--mail-type=<type>`
@@ -141,4 +143,13 @@ cp results.mat $SLURM_SUBMIT_DIR
 
 Append this piece of code to the previous `test.sh`. Then we will analyze the code line by line.
 
-First, we are copying our matlab code from our current directory to the directory on node.
+Then we click on the "Open in Terminal" button.
+![image](https://github.com/QuokeCola/gl_shell/assets/43491767/1166d0a4-14be-4ca1-bf09-a261f3e1444c)
+
+Use your UM password to login. Then you also need to pass DUO two-factor identification. After that, type this in command line and hit enter:
+
+```sh
+dos2unix test.sh && sbatch test.sh
+```
+![image](https://github.com/QuokeCola/gl_shell/assets/43491767/3a07ea2a-a507-49d3-b276-34e4295919a6)
+You will find `Submitted batch job 64777050`. This means our job has submitted to the Great Lakes!
